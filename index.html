@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tırtılın Büyüme Yolculuğu | Erken Çocuklukta Bedensel Gelişim</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-bar">
+      <div class="title-group">
+        <h1>Tırtılın Büyüme Yolculuğu</h1>
+        <p class="subtitle">Erken Çocuklukta Bedensel Gelişim (2–6 Yaş)</p>
+      </div>
+      <div class="top-controls">
+        <div class="progress-badge" aria-live="polite">
+          <span class="progress-label">İlerleme</span>
+          <strong id="progress-text" class="progress-value">0 / 6</strong>
+        </div>
+        <button type="button" id="restart-btn" class="btn-secondary">
+          Yeniden Başla
+        </button>
+      </div>
+    </header>
+
+    <main class="game-layout" id="game-main">
+      <!-- Sol Panel: Tırtıl / Kelebek Sahnesi -->
+      <section class="stage-card" aria-labelledby="stage-heading">
+        <h2 id="stage-heading" class="visually-hidden">Tırtılın Gelişim Durumu</h2>
+
+        <!-- Tırtıl Görünümü -->
+        <div id="caterpillar-stage" class="caterpillar-stage">
+          <svg
+            id="caterpillar-svg"
+            class="caterpillar-svg"
+            viewBox="0 0 620 460"
+            role="img"
+            aria-labelledby="caterpillar-svg-title"
+          >
+            <title id="caterpillar-svg-title">
+              6 parçalı tırtıl gelişim yolu. Şu anda 0 parça dolu.
+            </title>
+
+            <!-- Tırtıl Gövdesi (6 daire, kafadan başlayıp yukarı kıvrılan yay) -->
+            <g id="caterpillar-body">
+              <g class="segment" data-step="1">
+                <circle class="segment-circle" cx="112" cy="255" r="60" />
+                <text class="segment-number" x="112" y="255">1</text>
+              </g>
+              <g class="segment" data-step="2">
+                <circle class="segment-circle" cx="183" cy="346" r="55" />
+                <text class="segment-number" x="183" y="346">2</text>
+              </g>
+              <g class="segment" data-step="3">
+                <circle class="segment-circle" cx="303" cy="363" r="66" />
+                <text class="segment-number" x="303" y="363">3</text>
+              </g>
+              <g class="segment" data-step="4">
+                <circle class="segment-circle" cx="395" cy="274" r="62" />
+                <text class="segment-number" x="395" y="274">4</text>
+              </g>
+              <g class="segment" data-step="5">
+                <circle class="segment-circle" cx="399" cy="150" r="62" />
+                <text class="segment-number" x="399" y="150">5</text>
+              </g>
+              <g class="segment" data-step="6">
+                <circle class="segment-circle" cx="518" cy="138" r="58" />
+                <text class="segment-number" x="518" y="138">6</text>
+              </g>
+            </g>
+
+            <!-- Tırtıl Kafası (sol tarafta, kıvrık antenler, iri siyah gözler, gülümseyen ağız) -->
+            <g id="caterpillar-head" class="caterpillar-head">
+              <!-- Sol Anten -->
+              <path
+                class="head-outline"
+                d="M 85 84 C 78 52, 54 34, 38 42 C 28 47, 32 58, 40 55 C 45 53, 44 47, 39 48"
+                fill="none"
+              />
+              <!-- Sağ Anten -->
+              <path
+                class="head-outline"
+                d="M 121 84 C 128 52, 152 34, 168 42 C 178 47, 174 58, 166 55 C 161 53, 162 47, 167 48"
+                fill="none"
+              />
+              <!-- Kafa Şekli -->
+              <ellipse class="head-fill head-outline" cx="103" cy="138" rx="72" ry="57" />
+              <!-- Yanaklar (ilerledikçe hafif pembeleşir) -->
+              <ellipse class="head-cheek" cx="58" cy="148" rx="10" ry="6" />
+              <ellipse class="head-cheek" cx="148" cy="148" rx="10" ry="6" />
+              <!-- İri Siyah Gözler -->
+              <ellipse class="head-eye" cx="80" cy="129" rx="12.5" ry="17" />
+              <ellipse class="head-eye" cx="126" cy="129" rx="12.5" ry="17" />
+              <!-- Göz Parıltıları -->
+              <circle class="eye-shine" cx="76" cy="122" r="4.5" />
+              <circle class="eye-shine" cx="122" cy="122" r="4.5" />
+              <!-- Gülümseyen Ağız -->
+              <path
+                class="head-smile"
+                d="M 87 156 Q 103 173 119 156"
+                fill="none"
+              />
+            </g>
+          </svg>
+
+          <p class="stage-caption" id="stage-caption">
+            Her doğru cevap tırtılın bir parçasını renklendirir ve büyütür.
+          </p>
+        </div>
+
+        <!-- Bitiş Animasyonu: Kelebeğe Dönüşüm -->
+        <div id="butterfly-stage" class="butterfly-stage" hidden>
+          <svg
+            class="butterfly-svg"
+            viewBox="0 0 480 380"
+            role="img"
+            aria-labelledby="butterfly-svg-title"
+          >
+            <title id="butterfly-svg-title">
+              Renkli kanatlarıyla gülümseyen kelebek
+            </title>
+
+            <!-- Arka Parıltılar -->
+            <g class="sparkles" aria-hidden="true">
+              <circle class="sparkle s1" cx="75" cy="70" r="6" />
+              <circle class="sparkle s2" cx="408" cy="75" r="7" />
+              <circle class="sparkle s3" cx="62" cy="278" r="5" />
+              <circle class="sparkle s4" cx="418" cy="272" r="6" />
+              <path class="sparkle-star s1" d="M 240 24 L 244 36 L 256 40 L 244 44 L 240 56 L 236 44 L 224 40 L 236 36 Z" />
+            </g>
+
+            <!-- Sol Kanat Grubu -->
+            <g class="wing wing-left">
+              <!-- Üst Sol Kanat -->
+              <path
+                class="wing-shape wing-top-left"
+                d="M 232 178 C 175 75, 58 68, 56 144 C 54 198, 138 220, 224 202 Z"
+              />
+              <!-- Alt Sol Kanat -->
+              <path
+                class="wing-shape wing-bottom-left"
+                d="M 226 206 C 145 206, 86 242, 102 294 C 118 340, 198 318, 232 238 Z"
+              />
+              <!-- Kanat Desenleri -->
+              <circle class="wing-dot dot-yellow" cx="122" cy="144" r="22" />
+              <circle class="wing-dot dot-lavender" cx="152" cy="268" r="16" />
+            </g>
+
+            <!-- Sağ Kanat Grubu -->
+            <g class="wing wing-right">
+              <!-- Üst Sağ Kanat -->
+              <path
+                class="wing-shape wing-top-right"
+                d="M 248 178 C 305 75, 422 68, 424 144 C 426 198, 342 220, 256 202 Z"
+              />
+              <!-- Alt Sağ Kanat -->
+              <path
+                class="wing-shape wing-bottom-right"
+                d="M 254 206 C 335 206, 394 242, 378 294 C 362 340, 282 318, 248 238 Z"
+              />
+              <!-- Kanat Desenleri -->
+              <circle class="wing-dot dot-peach" cx="358" cy="144" r="22" />
+              <circle class="wing-dot dot-mint" cx="328" cy="268" r="16" />
+            </g>
+
+            <!-- Kelebek Gövdesi ve Kafası -->
+            <g class="butterfly-body">
+              <ellipse class="body-oval" cx="240" cy="222" rx="18" ry="66" />
+              <path class="head-outline" d="M 230 116 C 222 86, 200 72, 188 80 C 180 86, 185 95, 192 91" fill="none" />
+              <path class="head-outline" d="M 250 116 C 258 86, 280 72, 292 80 C 300 86, 295 95, 288 91" fill="none" />
+              <circle class="head-fill head-outline" cx="240" cy="138" r="30" />
+              <ellipse class="head-eye" cx="229" cy="133" rx="5" ry="7" />
+              <ellipse class="head-eye" cx="251" cy="133" rx="5" ry="7" />
+              <circle class="eye-shine" cx="227" cy="130" r="2" />
+              <circle class="eye-shine" cx="249" cy="130" r="2" />
+              <path class="head-smile" d="M 230 147 Q 240 157 250 147" fill="none" />
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Sağ Panel: Soru Kartı veya Bitiş Kartı -->
+      <section class="interaction-panel" aria-live="polite">
+        <!-- Aktif Soru Kartı -->
+        <article id="question-card" class="quiz-card">
+          <div class="card-meta">
+            <span id="topic-pill" class="topic-pill">Bedensel Gelişim</span>
+            <span id="attempt-pill" class="attempt-pill">Deneme: 1</span>
+          </div>
+
+          <h2 id="question-text" class="question-text">
+            Soru yükleniyor...
+          </h2>
+
+          <div id="options-list" class="options-list" role="group" aria-labelledby="question-text">
+            <!-- Seçenek butonları script.js tarafından eklenir -->
+          </div>
+
+          <!-- Geri Bildirim ve "Neden?" Açıklaması -->
+          <div id="feedback-box" class="feedback-box" hidden>
+            <div class="feedback-header">
+              <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+              <strong id="feedback-title" class="feedback-title"></strong>
+            </div>
+            <p class="feedback-why">
+              <span class="why-badge">Neden?</span>
+              <span id="feedback-explanation"></span>
+            </p>
+            <button type="button" id="next-btn" class="btn-primary">
+              Sonraki Soru
+            </button>
+          </div>
+        </article>
+
+        <!-- Bitiş Ekranı -->
+        <article id="completion-card" class="completion-card" hidden>
+          <span class="completion-badge">6 / 6 Tamamlandı</span>
+          <h2 class="completion-title">Tebrikler! Tırtıl Kelebeğe Dönüştü!</h2>
+          <p class="completion-subtitle">
+            Erken çocukluk dönemi (2–6 yaş) bedensel gelişim yolculuğunu başarıyla tamamladınız.
+          </p>
+
+          <dl class="stats-grid">
+            <div class="stat-item">
+              <dt>Toplam Deneme</dt>
+              <dd id="stat-attempts">0</dd>
+            </div>
+            <div class="stat-item stat-correct">
+              <dt>Doğru Yanıt</dt>
+              <dd id="stat-correct">0</dd>
+            </div>
+            <div class="stat-item stat-wrong">
+              <dt>Yanlış Yanıt</dt>
+              <dd id="stat-wrong">0</dd>
+            </div>
+            <div class="stat-item stat-rate">
+              <dt>Doğru Oranı</dt>
+              <dd id="stat-rate">%0</dd>
+            </div>
+          </dl>
+
+          <button type="button" id="play-again-btn" class="btn-primary btn-large">
+            Tekrar Oyna
+          </button>
+        </article>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <p>Kaynak: Gallahue vd. (2014); Neyzi vd. (2008); ders içeriği: Dr. Taşkın Taştepe, Ankara Üniversitesi.</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
